@@ -1,8 +1,12 @@
 import { useState, useEffect } from 'react';
-import { useTheme } from './hooks/useTheme';
+import { ThemeProvider } from './context/ThemeContext';
+import GlitchIntroPreloader from './components/GlitchIntroPreloader';
+import SmoothMotionBackdrop from './components/SmoothMotionBackdrop';
+import ScrollProgress from './components/ScrollProgress';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
+import ResumeCvSection from './components/ResumeCvSection';
 import Skills from './components/Skills';
 import Education from './components/Education';
 import Experience from './components/Experience';
@@ -10,6 +14,8 @@ import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ProjectDetail from './components/ProjectDetail';
+import ThemeSwitcher from './components/ThemeSwitcher';
+import ResumeViewerModal from './components/ResumeViewerModal';
 
 function getProjectIdFromLocation() {
   if (typeof window === 'undefined') return null;
@@ -23,13 +29,12 @@ function getProjectIdFromLocation() {
 }
 
 export default function App() {
-  const { theme, toggleTheme } = useTheme();
   const [activeProject, setActiveProject] = useState(() => getProjectIdFromLocation());
+  const [resumeModal, setResumeModal] = useState({ open: false, mode: 'web' });
 
   useEffect(() => {
     const onLocationChange = () => {
-      const id = getProjectIdFromLocation();
-      setActiveProject(id);
+      setActiveProject(getProjectIdFromLocation());
     };
     window.addEventListener('hashchange', onLocationChange);
     window.addEventListener('popstate', onLocationChange);
@@ -47,58 +52,62 @@ export default function App() {
     setActiveProject(id);
     if (id !== null) {
       window.location.hash = `project-${id}`;
-    } else {
-      if (window.location.hash.startsWith('#project')) {
-        window.history.pushState(null, '', window.location.pathname + '#projects');
-      }
+    } else if (window.location.hash.startsWith('#project')) {
+      window.history.pushState(null, '', window.location.pathname + '#projects');
     }
   };
 
-  return (
-    <>
-      <Navbar
-        theme={theme}
-        toggleTheme={toggleTheme}
-        projectPage={activeProject !== null}
-        onLogoClick={() => handleSelectProject(null)}
-      />
+  const handleOpenResume = (mode = 'web') => {
+    setResumeModal({ open: true, mode });
+  };
 
-      {activeProject !== null ? (
-        <>
-          <ProjectDetail
-            projectId={activeProject}
-            onBack={() => handleSelectProject(null)}
-            onSelectProject={handleSelectProject}
-          />
-          <footer className="footer">
-            <div className="container">
-              <div className="footer-bottom">
-                <p>© {new Date().getFullYear()} Mohammad Yasin. All rights reserved.</p>
-                <button
-                  onClick={() => handleSelectProject(null)}
-                  className="back-to-top"
-                  aria-label="Back to projects"
-                >
-                  <i className="fas fa-arrow-left"></i>
-                </button>
-              </div>
-            </div>
-          </footer>
-        </>
-      ) : (
-        <>
-          <main>
-            <Hero />
-            <About />
-            <Skills />
-            <Education />
-            <Experience />
-            <Projects onViewDetail={handleSelectProject} />
-            <Contact />
-          </main>
-          <Footer />
-        </>
-      )}
-    </>
+  return (
+    <ThemeProvider>
+      <div className="relative theme-main-bg theme-text-main min-h-screen">
+        {activeProject === null && <GlitchIntroPreloader />}
+        <SmoothMotionBackdrop />
+        <ScrollProgress />
+
+        <Navbar
+          projectPage={activeProject !== null}
+          onLogoClick={() => handleSelectProject(null)}
+          onOpenResume={handleOpenResume}
+        />
+
+        {activeProject !== null ? (
+          <>
+            <ProjectDetail
+              projectId={activeProject}
+              onBack={() => handleSelectProject(null)}
+              onSelectProject={handleSelectProject}
+            />
+            <Footer onOpenResume={handleOpenResume} />
+          </>
+        ) : (
+          <>
+            <main className="relative overflow-x-hidden">
+              <Hero onOpenResume={handleOpenResume} />
+              <About />
+              <ResumeCvSection onOpenResume={handleOpenResume} />
+              <Skills />
+              <Experience />
+              <Education />
+              <Projects onViewDetail={handleSelectProject} />
+              <Contact />
+            </main>
+            <Footer onOpenResume={handleOpenResume} />
+          </>
+        )}
+
+        <ResumeViewerModal
+          isOpen={resumeModal.open}
+          mode={resumeModal.mode}
+          onModeChange={(mode) => setResumeModal((prev) => ({ ...prev, mode }))}
+          onClose={() => setResumeModal((prev) => ({ ...prev, open: false }))}
+        />
+
+        <ThemeSwitcher />
+      </div>
+    </ThemeProvider>
   );
 }

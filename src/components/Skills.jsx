@@ -1,30 +1,25 @@
 import { useRef, useState, useMemo } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import {
-  SiPython,
-  SiJavascript,
-  SiTypescript,
   SiReact,
   SiNextdotjs,
+  SiTailwindcss,
+  SiVuedotjs,
   SiNodedotjs,
   SiExpress,
-  SiTailwindcss,
   SiMongodb,
-  SiPostgresql,
-  SiFirebase,
-  SiDocker,
+  SiMongoose,
+  SiJsonwebtokens,
+  SiPhp,
   SiGit,
   SiGithub,
-  SiFigma,
-  SiVite,
-  SiThreedotjs,
-  SiOpenai,
   SiVercel,
-  SiNetlify,
+  SiRender,
+  SiGooglechrome,
+  SiThreedotjs,
 } from 'react-icons/si';
-import { FaHtml5, FaCss3Alt } from 'react-icons/fa6';
-import { TbBrandVscode } from 'react-icons/tb';
-import { Sparkles, Terminal, CheckCircle2, Globe, Grid, BarChart3 } from 'lucide-react';
+import { TbBrandVscode, TbApi } from 'react-icons/tb';
+import { Sparkles, Terminal, CheckCircle2, Globe, Grid, BarChart3, ShieldCheck, Layers } from 'lucide-react';
 import TechStack3DBackground from './TechStack3DBackground';
 import TechStack3DGlobe from './TechStack3DGlobe';
 import WebGLErrorBoundary from './WebGLErrorBoundary';
@@ -38,35 +33,33 @@ const THEME_WIREFRAME_HEX = {
   'editorial-ivory': 0x10b981,
 };
 
+// Exact skills from Mohammad Yasin's new resume + Three.js 3D used on this portfolio
 const ALL_TECH_LIST = [
-  // Core & Frontend (from Mohammad Yasin's skills.js + 3D/AI stack)
-  { id: 'html', name: 'HTML5', icon: FaHtml5, color: '#E34F26', category: 'frontend', level: 92 },
-  { id: 'css', name: 'CSS3', icon: FaCss3Alt, color: '#1572B6', category: 'frontend', level: 88 },
-  { id: 'javascript', name: 'JavaScript', icon: SiJavascript, color: '#F7DF1E', category: 'frontend', level: 85 },
-  { id: 'typescript', name: 'TypeScript', icon: SiTypescript, color: '#3178C6', category: 'frontend', level: 80 },
-  { id: 'react', name: 'React.js', icon: SiReact, color: '#61DAFB', category: 'frontend', level: 82 },
-  { id: 'nextjs', name: 'Next.js', icon: SiNextdotjs, color: '#FFFFFF', category: 'frontend', level: 75 },
-  { id: 'tailwind', name: 'Tailwind CSS', icon: SiTailwindcss, color: '#06B6D4', category: 'frontend', level: 80 },
+  // Frontend Development
+  { id: 'react', name: 'React.js', icon: SiReact, color: '#61DAFB', category: 'frontend', level: 88 },
+  { id: 'nextjs', name: 'Next.js', icon: SiNextdotjs, color: '#FFFFFF', category: 'frontend', level: 84 },
+  { id: 'tailwind', name: 'Tailwind CSS', icon: SiTailwindcss, color: '#06B6D4', category: 'frontend', level: 90 },
+  { id: 'context', name: 'Context API', icon: Layers, color: '#38BDF8', category: 'frontend', level: 86 },
+  { id: 'vuejs', name: 'Vue.js', icon: SiVuedotjs, color: '#42B883', category: 'frontend', level: 76 },
   { id: 'threejs', name: 'Three.js 3D', icon: SiThreedotjs, color: '#84CC16', category: 'frontend', level: 78 },
 
   // Backend & Databases
-  { id: 'nodejs', name: 'Node.js', icon: SiNodedotjs, color: '#5FA04E', category: 'backend', level: 80 },
-  { id: 'express', name: 'Express.js', icon: SiExpress, color: '#E2E8F0', category: 'backend', level: 78 },
-  { id: 'python', name: 'Python', icon: SiPython, color: '#387EB8', category: 'backend', level: 72 },
-  { id: 'mongodb', name: 'MongoDB', icon: SiMongodb, color: '#47A248', category: 'backend', level: 74 },
-  { id: 'postgresql', name: 'PostgreSQL', icon: SiPostgresql, color: '#4169E1', category: 'backend', level: 70 },
-  { id: 'firebase', name: 'Firebase', icon: SiFirebase, color: '#FFCA28', category: 'backend', level: 68 },
+  { id: 'nodejs', name: 'Node.js', icon: SiNodedotjs, color: '#5FA04E', category: 'backend', level: 84 },
+  { id: 'express', name: 'Express.js', icon: SiExpress, color: '#E2E8F0', category: 'backend', level: 82 },
+  { id: 'mongodb', name: 'MongoDB', icon: SiMongodb, color: '#47A248', category: 'backend', level: 80 },
+  { id: 'mongoose', name: 'Mongoose', icon: SiMongoose, color: '#880000', category: 'backend', level: 80 },
+  { id: 'rest', name: 'RESTful APIs', icon: TbApi, color: '#22D3EE', category: 'backend', level: 86 },
+  { id: 'jwt', name: 'JWT', icon: SiJsonwebtokens, color: '#FB015B', category: 'backend', level: 84 },
+  { id: 'betterauth', name: 'Better-Auth', icon: ShieldCheck, color: '#10B981', category: 'backend', level: 82 },
+  { id: 'php', name: 'PHP', icon: SiPhp, color: '#777BB4', category: 'backend', level: 74 },
 
-  // Tools, AI & Deployment
-  { id: 'ai', name: 'AI / LLM APIs', icon: SiOpenai, color: '#10B981', category: 'tools', level: 82 },
+  // Tools & Deployment
   { id: 'git', name: 'Git', icon: SiGit, color: '#F05032', category: 'tools', level: 90 },
   { id: 'github', name: 'GitHub', icon: SiGithub, color: '#F0F6FC', category: 'tools', level: 90 },
-  { id: 'docker', name: 'Docker', icon: SiDocker, color: '#2496ED', category: 'tools', level: 76 },
-  { id: 'figma', name: 'Figma', icon: SiFigma, color: '#F24E1E', category: 'tools', level: 82 },
-  { id: 'vscode', name: 'VS Code', icon: TbBrandVscode, color: '#007ACC', category: 'tools', level: 85 },
-  { id: 'vite', name: 'Vite', icon: SiVite, color: '#646CFF', category: 'tools', level: 78 },
-  { id: 'vercel', name: 'Vercel', icon: SiVercel, color: '#FFFFFF', category: 'tools', level: 85 },
-  { id: 'netlify', name: 'Netlify', icon: SiNetlify, color: '#00C7B7', category: 'tools', level: 82 },
+  { id: 'vercel', name: 'Vercel', icon: SiVercel, color: '#FFFFFF', category: 'tools', level: 88 },
+  { id: 'render', name: 'Render', icon: SiRender, color: '#46E3B7', category: 'tools', level: 82 },
+  { id: 'devtools', name: 'Chrome DevTools', icon: SiGooglechrome, color: '#4285F4', category: 'tools', level: 86 },
+  { id: 'vscode', name: 'VS Code', icon: TbBrandVscode, color: '#007ACC', category: 'tools', level: 90 },
 ];
 
 const TECH_REGISTRY = ALL_TECH_LIST.reduce((acc, item) => {
@@ -74,27 +67,26 @@ const TECH_REGISTRY = ALL_TECH_LIST.reduce((acc, item) => {
   return acc;
 }, {});
 
-// 3D Pyramid Contour: 8 -> 7 -> 5 -> 3 (23 items)
+// 3D Pyramid Contour: 7 -> 6 -> 4 -> 3 (20 items)
 const DESKTOP_ROWS = [
-  ['html', 'css', 'javascript', 'typescript', 'react', 'nextjs', 'tailwind', 'threejs'],
-  ['nodejs', 'express', 'python', 'mongodb', 'postgresql', 'firebase', 'ai'],
-  ['git', 'github', 'docker', 'figma', 'vscode'],
-  ['vite', 'vercel', 'netlify'],
+  ['react', 'nextjs', 'tailwind', 'context', 'vuejs', 'threejs', 'nodejs'],
+  ['express', 'mongodb', 'mongoose', 'rest', 'jwt', 'betterauth'],
+  ['php', 'git', 'github', 'vercel'],
+  ['render', 'devtools', 'vscode'],
 ];
 
 const MOBILE_ROWS = [
-  ['html', 'css', 'javascript', 'typescript', 'react'],
-  ['nextjs', 'tailwind', 'threejs', 'nodejs', 'express'],
-  ['python', 'mongodb', 'postgresql', 'firebase', 'ai'],
-  ['git', 'github', 'docker', 'figma', 'vscode'],
-  ['vite', 'vercel', 'netlify'],
+  ['react', 'nextjs', 'tailwind', 'context', 'vuejs'],
+  ['threejs', 'nodejs', 'express', 'mongodb', 'mongoose'],
+  ['rest', 'jwt', 'betterauth', 'php', 'git'],
+  ['github', 'vercel', 'render', 'devtools', 'vscode'],
 ];
 
 const CATEGORY_FILTERS = [
   { id: 'ALL', label: 'All Technologies' },
-  { id: 'frontend', label: 'Frontend & 3D' },
-  { id: 'backend', label: 'Backend & DB' },
-  { id: 'tools', label: 'AI & Tools' },
+  { id: 'frontend', label: 'Frontend' },
+  { id: 'backend', label: 'Backend & Databases' },
+  { id: 'tools', label: 'Tools & Deployment' },
 ];
 
 function SharpSquircleTechTile({ tech, isDesktop }) {
@@ -107,8 +99,8 @@ function SharpSquircleTechTile({ tech, isDesktop }) {
       onMouseLeave={() => setHovered(false)}
       className={`relative group flex flex-col items-center justify-center cursor-pointer select-none transition-all duration-200 ${
         isDesktop
-          ? 'w-[78px] h-[88px] sm:w-[86px] sm:h-[96px] lg:w-[94px] lg:h-[104px] rounded-2xl p-2'
-          : 'w-[54px] h-[62px] xs:w-[60px] xs:h-[68px] rounded-xl p-1.5'
+          ? 'w-[82px] h-[90px] sm:w-[90px] sm:h-[98px] lg:w-[98px] lg:h-[106px] rounded-2xl p-2'
+          : 'w-[56px] h-[64px] xs:w-[62px] xs:h-[70px] rounded-xl p-1.5'
       }`}
       style={{
         backgroundColor: hovered ? '#151928' : '#0c0f18',
@@ -162,7 +154,7 @@ export default function Skills() {
   const inView = useInView(ref, { margin: '-40px' });
   const { theme } = useTheme();
   const [activeCategory, setActiveCategory] = useState('ALL');
-  const [viewMode, setViewMode] = useState('matrix'); // 'matrix' | 'globe' | 'bars'
+  const [viewMode, setViewMode] = useState('matrix');
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
 
   const filteredCategoryItems = useMemo(() => {
@@ -195,12 +187,10 @@ export default function Skills() {
       ref={ref}
       className="py-16 sm:py-24 relative overflow-hidden bg-[#06080d] text-white border-t border-white/10 select-none"
     >
-      {/* 3D ROTATING WIREFRAME CYBER GLOBE IN BACKGROUND */}
       <WebGLErrorBoundary>
         <TechStack3DBackground inView={inView} accentHex={wireframeHex} />
       </WebGLErrorBoundary>
 
-      {/* Atmospheric Glow */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
         <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[850px] h-[450px] sm:h-[650px] rounded-full blur-[130px] opacity-30"
@@ -212,7 +202,6 @@ export default function Skills() {
       </div>
 
       <div className="max-w-7xl mx-auto px-3 sm:px-6 relative z-10">
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
@@ -236,13 +225,11 @@ export default function Skills() {
             FULL STACK SKILLS
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-stone-300 font-mono tracking-wide max-w-xl">
-            Interactive 3D tech pyramid, rotatable 3D sphere, and proficiency metrics — hover or drag to explore.
+            Frontend, Backend &amp; Databases, and Deployment stack — explore in 3D Matrix, draggable 3D Sphere, or Proficiency bars.
           </p>
         </motion.div>
 
-        {/* Controls Bar: View Mode Switcher + Category Filters */}
         <div className="flex flex-col items-center gap-4 mb-8">
-          {/* 3D View Mode Switcher */}
           <div className="inline-flex items-center p-1 rounded-full bg-[#0e121c] border border-white/15 shadow-lg">
             {[
               { id: 'matrix', label: '3D Matrix', icon: Grid },
@@ -257,9 +244,7 @@ export default function Skills() {
                   key={m.id}
                   onClick={() => setViewMode(m.id)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-                    active
-                      ? 'bg-emerald-500 text-stone-950 shadow-md'
-                      : 'text-stone-300 hover:text-white'
+                    active ? 'bg-emerald-500 text-stone-950 shadow-md' : 'text-stone-300 hover:text-white'
                   }`}
                 >
                   <Icon size={13} />
@@ -269,7 +254,6 @@ export default function Skills() {
             })}
           </div>
 
-          {/* Category Filter Pills */}
           <div className="flex flex-wrap items-center justify-center gap-2 px-2">
             {CATEGORY_FILTERS.map((cat) => {
               const isActive = activeCategory === cat.id;
@@ -291,7 +275,6 @@ export default function Skills() {
           </div>
         </div>
 
-        {/* STAGE */}
         {viewMode === 'globe' ? (
           <TechStack3DGlobe items={ALL_TECH_LIST} activeCategory={activeCategory} inView={inView} />
         ) : viewMode === 'bars' ? (
@@ -321,9 +304,7 @@ export default function Skills() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.9, ease: 'easeOut' }}
                         className="h-full rounded-full"
-                        style={{
-                          background: `linear-gradient(90deg, ${tech.color}, #10b981)`,
-                        }}
+                        style={{ background: `linear-gradient(90deg, ${tech.color}, #10b981)` }}
                       />
                     </div>
                   </div>
@@ -336,10 +317,7 @@ export default function Skills() {
             onMouseMove={handleMouseMovePlane}
             onMouseLeave={handleMouseLeavePlane}
             className="relative mx-auto transition-transform duration-300 ease-out min-h-[340px] flex items-center justify-center"
-            style={{
-              perspective: '1400px',
-              transformStyle: 'preserve-3d',
-            }}
+            style={{ perspective: '1400px', transformStyle: 'preserve-3d' }}
           >
             <AnimatePresence mode="wait">
               {activeCategory !== 'ALL' ? (
@@ -378,7 +356,6 @@ export default function Skills() {
                   transition={{ duration: 0.35 }}
                   className="w-full"
                 >
-                  {/* Desktop Pyramid */}
                   <div
                     className="hidden md:flex flex-col items-center justify-center gap-3 mx-auto relative z-10 transition-transform duration-200 ease-out"
                     style={{
@@ -401,7 +378,6 @@ export default function Skills() {
                     ))}
                   </div>
 
-                  {/* Mobile Pyramid */}
                   <div className="flex md:hidden flex-col items-center justify-center gap-2 mx-auto relative z-10">
                     {MOBILE_ROWS.map((rowTechIds, rowIndex) => (
                       <div
@@ -424,7 +400,7 @@ export default function Skills() {
 
         <div className="mt-10 sm:mt-12 flex items-center justify-center gap-2 text-xs font-mono text-emerald-400">
           <Terminal size={14} />
-          <span>{ALL_TECH_LIST.length} Core Production Technologies Indexed</span>
+          <span>{ALL_TECH_LIST.length} Core Resume &amp; 3D Stack Technologies</span>
         </div>
       </div>
     </section>

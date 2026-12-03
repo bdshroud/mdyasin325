@@ -2,7 +2,6 @@ import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import {
   Mail,
-  Phone,
   MapPin,
   Send,
   CheckCircle,
@@ -10,9 +9,9 @@ import {
   ArrowUpRight,
   ShieldCheck,
   Zap,
-  Globe,
 } from 'lucide-react';
-import { FaGithub, FaWhatsapp, FaXTwitter } from 'react-icons/fa6';
+import { FaGithub, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa6';
+import { SiLeetcode } from 'react-icons/si';
 
 const contactItems = [
   {
@@ -23,35 +22,41 @@ const contactItems = [
   },
   {
     icon: FaWhatsapp,
-    label: 'WhatsApp / Phone',
-    value: '+880 1771-472632',
+    label: 'Phone / WhatsApp',
+    value: '01771472632 (+880 1771-472632)',
     href: 'https://wa.me/8801771472632',
   },
   {
-    icon: Globe,
-    label: 'Agency Website',
-    value: 'next-gentech.co.uk',
-    href: 'https://next-gentech.co.uk',
+    icon: FaLinkedinIn,
+    label: 'LinkedIn',
+    value: 'linkedin.com/in/mdyasin2632',
+    href: 'https://www.linkedin.com/in/mdyasin2632',
   },
   {
     icon: FaGithub,
-    label: 'GitHub Architecture',
+    label: 'GitHub',
     value: 'github.com/bdshroud',
     href: 'https://github.com/bdshroud',
   },
   {
+    icon: SiLeetcode,
+    label: 'LeetCode',
+    value: 'leetcode.com/u/mdyasin325',
+    href: 'https://leetcode.com/u/mdyasin325/',
+  },
+  {
     icon: MapPin,
     label: 'Location',
-    value: 'Bangladesh (UTC+6)',
-    href: 'https://maps.google.com/?q=Bangladesh',
+    value: 'Chattogram, Bangladesh',
+    href: 'https://maps.google.com/?q=Chattogram+Bangladesh',
   },
 ];
 
 const socials = [
+  { icon: FaLinkedinIn, href: 'https://www.linkedin.com/in/mdyasin2632', label: 'LinkedIn' },
   { icon: FaGithub, href: 'https://github.com/bdshroud', label: 'GitHub' },
-  { icon: Globe, href: 'https://next-gentech.co.uk', label: 'Website' },
+  { icon: SiLeetcode, href: 'https://leetcode.com/u/mdyasin325/', label: 'LeetCode' },
   { icon: FaWhatsapp, href: 'https://wa.me/8801771472632', label: 'WhatsApp' },
-  { icon: FaXTwitter, href: 'https://twitter.com/bdShroud', label: 'Twitter/X' },
   { icon: Mail, href: 'mailto:business.bdshroud@gmail.com', label: 'Email' },
 ];
 
@@ -104,7 +109,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-16 sm:py-24 theme-surface-bg theme-text-main border-t theme-border relative"
+      className="py-16 sm:py-24 theme-main-bg theme-text-main border-t theme-border relative"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8" ref={ref}>
         <div className="grid md:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -125,11 +130,11 @@ export default function Contact() {
                 <span className="theme-text-accent">TOGETHER</span>
               </h2>
               <p className="text-sm theme-text-muted mt-3 leading-relaxed max-w-md">
-                Have a project in mind, need a Full Stack &amp; AI developer, or want to collaborate? Reach out directly via email, WhatsApp, or this form.
+                Looking for a Full Stack Web Developer or want to collaborate on a project? Reach out directly via email, WhatsApp, LinkedIn, or this form.
               </p>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {contactItems.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -138,7 +143,7 @@ export default function Contact() {
                     href={item.href}
                     target={item.href.startsWith('http') ? '_blank' : undefined}
                     rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="flex items-center gap-3.5 p-3.5 rounded-2xl neu-card neu-card-hover transition-all group"
+                    className="flex items-center gap-3.5 p-3 rounded-2xl neu-card neu-card-hover transition-all group"
                   >
                     <div
                       className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
@@ -147,10 +152,10 @@ export default function Contact() {
                         color: 'var(--accent)',
                       }}
                     >
-                      <Icon size={18} />
+                      <Icon size={17} />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[11px] font-mono uppercase theme-text-muted">
+                      <p className="text-[10px] font-mono uppercase theme-text-muted">
                         {item.label}
                       </p>
                       <p className="text-xs sm:text-sm font-bold theme-text-main truncate">
@@ -168,7 +173,7 @@ export default function Contact() {
 
             <div>
               <p className="text-[11px] font-mono uppercase theme-text-muted mb-2 tracking-wider">
-                PROFESSIONAL NETWORKS
+                PROFILES
               </p>
               <div className="flex items-center gap-2 flex-wrap">
                 {socials.map((soc) => {
@@ -203,7 +208,7 @@ export default function Contact() {
                   DIRECT INQUIRY FORM
                 </h3>
                 <p className="text-xs theme-text-muted font-mono mt-0.5">
-                  Fast direct response for web &amp; AI software projects
+                  Chattogram, Bangladesh • Available for full-stack &amp; data-driven roles
                 </p>
               </div>
               <span className="text-[10px] font-mono px-3 py-1 rounded-full glass-pill font-bold theme-text-main flex items-center gap-1.5 flex-shrink-0">
@@ -222,7 +227,7 @@ export default function Contact() {
                     MESSAGE READY!
                   </h4>
                   <p className="text-xs sm:text-sm theme-text-muted max-w-md mx-auto leading-relaxed">
-                    Thank you, {form.name}! You can send this inquiry directly via WhatsApp or Gmail for an instant reply:
+                    Thank you, {form.name}! Send this inquiry directly via WhatsApp or Email for an instant reply:
                   </p>
                 </div>
 
@@ -281,10 +286,7 @@ export default function Contact() {
                       onBlur={handleBlur}
                       placeholder="John Doe"
                       className="w-full px-4 py-3 rounded-2xl neu-inset border theme-border text-sm focus:outline-none focus:border-current transition-colors"
-                      style={{
-                        backgroundColor: 'var(--bg-surface)',
-                        color: 'var(--text-main)',
-                      }}
+                      style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-main)' }}
                     />
                     {errors.name && <span className="text-[11px] text-rose-400 mt-1 block">{errors.name}</span>}
                   </div>
@@ -302,10 +304,7 @@ export default function Contact() {
                       onBlur={handleBlur}
                       placeholder="john@email.com"
                       className="w-full px-4 py-3 rounded-2xl neu-inset border theme-border text-sm focus:outline-none focus:border-current transition-colors"
-                      style={{
-                        backgroundColor: 'var(--bg-surface)',
-                        color: 'var(--text-main)',
-                      }}
+                      style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-main)' }}
                     />
                     {errors.email && <span className="text-[11px] text-rose-400 mt-1 block">{errors.email}</span>}
                   </div>
@@ -322,12 +321,9 @@ export default function Contact() {
                     value={form.subject}
                     onChange={handleChange}
                     onBlur={handleBlur}
-                    placeholder="Project Inquiry / AI Solution / Hiring"
+                    placeholder="Full Stack Web Project / Job Opportunity"
                     className="w-full px-4 py-3 rounded-2xl neu-inset border theme-border text-sm focus:outline-none focus:border-current transition-colors"
-                    style={{
-                      backgroundColor: 'var(--bg-surface)',
-                      color: 'var(--text-main)',
-                    }}
+                    style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-main)' }}
                   />
                   {errors.subject && <span className="text-[11px] text-rose-400 mt-1 block">{errors.subject}</span>}
                 </div>
@@ -343,12 +339,9 @@ export default function Contact() {
                     value={form.message}
                     onChange={handleChange}
                     onBlur={handleBlur}
-                    placeholder="Tell me about your project or idea..."
+                    placeholder="Tell me about your role, project, or idea..."
                     className="w-full px-4 py-3 rounded-2xl neu-inset border theme-border text-sm focus:outline-none focus:border-current transition-colors resize-none"
-                    style={{
-                      backgroundColor: 'var(--bg-surface)',
-                      color: 'var(--text-main)',
-                    }}
+                    style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-main)' }}
                   />
                   {errors.message && <span className="text-[11px] text-rose-400 mt-1 block">{errors.message}</span>}
                 </div>

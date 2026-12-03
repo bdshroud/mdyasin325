@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
 
 const roles = [
-  'Full Stack Developer',
-  'AI Software Developer',
-  'Frontend Engineer',
-  'React Developer',
-  'Problem Solver'
+  'Full Stack Web Developer',
+  'React.js & Next.js Developer',
+  'Node.js & Express Engineer',
+  'MERN Stack Developer',
+  'Vue.js & Tailwind UI Builder',
 ];
 
 export function useTypewriter() {
@@ -33,10 +33,10 @@ export function useTypewriter() {
           roleIdx = (roleIdx + 1) % roles.length;
         }
       }
-      timer = setTimeout(type, deleting ? 60 : 90);
+      timer = setTimeout(type, deleting ? 55 : 85);
     }
 
-    timer = setTimeout(type, 400);
+    timer = setTimeout(type, 350);
     return () => clearTimeout(timer);
   }, []);
 

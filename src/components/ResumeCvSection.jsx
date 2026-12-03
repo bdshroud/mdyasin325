@@ -14,10 +14,10 @@ import CodePlayground from './CodePlayground';
 import Tilt3DCard from './Tilt3DCard';
 
 const highlights = [
-  '5+ Years Experience, 61+ Public Repositories & Production Projects',
-  'Full-Stack & AI Stack: React 18, Next.js, TypeScript, Node.js, Python',
-  'Lead Developer at next-gentech.co.uk & Global Freelance Software Architect',
-  'Live Production Apps: Wanderlust, DevStack, News24, Shongjog Events',
+  'Frontend: React.js, Next.js, Tailwind CSS, Context API, Vue.js',
+  'Backend & DB: Node.js, Express.js, MongoDB, Mongoose, RESTful APIs, JWT, Better-Auth, PHP',
+  'Featured Projects: EquipLoop, Shongjog Events, Bazar Dor',
+  'Education: BBS Pass in Business Studies (2015–2017), National University, Chattogram',
 ];
 
 export default function ResumeCvSection({ onOpenResume }) {
@@ -27,7 +27,6 @@ export default function ResumeCvSection({ onOpenResume }) {
       className="py-16 sm:py-24 theme-surface-bg theme-text-main border-t theme-border relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
-        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -38,10 +37,10 @@ export default function ResumeCvSection({ onOpenResume }) {
           <div>
             <p className="text-xs font-mono uppercase tracking-widest theme-text-accent font-bold mb-1.5 flex items-center gap-2">
               <Sparkles size={13} />
-              <span>CAREER RESUME &amp; DEVELOPER CONSOLE</span>
+              <span>UPDATED RESUME &amp; DEVELOPER CONSOLE</span>
             </p>
             <h2 className="font-billboard text-3xl xs:text-4xl sm:text-6xl theme-text-main tracking-wide">
-              RESUME &amp; <span className="theme-text-accent">ARCHITECTURE</span>
+              RESUME &amp; <span className="theme-text-accent">CREDENTIALS</span>
             </h2>
           </div>
 
@@ -51,14 +50,12 @@ export default function ResumeCvSection({ onOpenResume }) {
               style={{ backgroundColor: 'var(--bg-card)' }}
             >
               <Globe size={13} className="theme-text-accent" />
-              <span>REMOTE &amp; GLOBAL HIRING READY</span>
+              <span>CHATTOGRAM, BANGLADESH • REMOTE READY</span>
             </span>
           </div>
         </motion.div>
 
-        {/* Split Layout: Resume Card (6 cols) + Developer Console (6 cols) */}
         <div className="grid lg:grid-cols-12 gap-8 items-stretch">
-          {/* Left: 3D Resume Dossier Card */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -85,26 +82,26 @@ export default function ResumeCvSection({ onOpenResume }) {
                       </div>
                       <div>
                         <span className="text-[10px] font-mono uppercase tracking-widest theme-text-accent font-bold block">
-                          ATS-OPTIMIZED • INTERACTIVE + PDF
+                          1-PAGE ATS RESUME • INTERACTIVE + PDF
                         </span>
                         <h3 className="font-billboard text-2xl sm:text-3xl theme-text-main tracking-wide leading-tight mt-0.5">
-                          Executive Developer Resume
+                          Full Stack Web Developer Resume
                         </h3>
                       </div>
                     </div>
 
                     <span className="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold border theme-border theme-text-muted flex-shrink-0">
-                      PDF Ready
+                      1-Page A4
                     </span>
                   </div>
 
                   <p className="text-xs sm:text-sm theme-text-muted leading-relaxed">
-                    Inspect my interactive developer resume online, preview the embedded PDF directly inside the browser, or download a clean copy for hiring managers and technical leads.
+                    View my updated resume online, preview the embedded A4 PDF directly in the browser, or download a clean copy with clickable links to LinkedIn, GitHub, LeetCode, and live projects.
                   </p>
 
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-mono font-semibold">
                     <Briefcase size={12} />
-                    <span>Best for Full-Stack, AI Software &amp; Technical Product Roles</span>
+                    <span>Bangla (Native) • English (Professional)</span>
                   </div>
 
                   <ul className="space-y-2.5 pt-1">
@@ -149,7 +146,6 @@ export default function ResumeCvSection({ onOpenResume }) {
             </Tilt3DCard>
           </motion.div>
 
-          {/* Right: Developer Code Console */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -162,7 +158,7 @@ export default function ResumeCvSection({ onOpenResume }) {
                 <Terminal size={14} />
                 <span>DEVELOPER CONSOLE // LIVE SPEC</span>
               </div>
-              <span className="text-[11px] font-mono theme-text-muted">TypeScript 5.x</span>
+              <span className="text-[11px] font-mono theme-text-muted">TypeScript</span>
             </div>
             <CodePlayground />
           </motion.div>

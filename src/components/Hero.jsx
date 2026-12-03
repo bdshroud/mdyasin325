@@ -7,9 +7,9 @@ import {
   Mail,
   FileText,
   Download,
-  Globe,
 } from 'lucide-react';
-import { FaGithub, FaWhatsapp, FaXTwitter } from 'react-icons/fa6';
+import { FaGithub, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa6';
+import { SiLeetcode } from 'react-icons/si';
 import { useTypewriter } from '../hooks/useTypewriter';
 import DhakaTime from './DhakaTime';
 import ThreeBackground from './ThreeBackground';
@@ -18,16 +18,16 @@ import WebGLErrorBoundary from './WebGLErrorBoundary';
 import Tilt3DCard from './Tilt3DCard';
 
 const stats = [
-  { value: '5+', label: 'Years Experience', live: true },
-  { value: '61+', label: 'Public Projects & Repos', live: false },
-  { value: 'OPEN', label: 'Available For Hire', live: true },
+  { value: '3', label: 'Featured Resume Apps', live: true },
+  { value: '19+', label: 'Full-Stack Skills', live: false },
+  { value: 'OPEN', label: 'Available For Work', live: true },
 ];
 
 const socials = [
+  { icon: FaLinkedinIn, href: 'https://www.linkedin.com/in/mdyasin2632', label: 'LinkedIn' },
   { icon: FaGithub, href: 'https://github.com/bdshroud', label: 'GitHub' },
-  { icon: Globe, href: 'https://next-gentech.co.uk', label: 'Website' },
+  { icon: SiLeetcode, href: 'https://leetcode.com/u/mdyasin325/', label: 'LeetCode' },
   { icon: FaWhatsapp, href: 'https://wa.me/8801771472632', label: 'WhatsApp' },
-  { icon: FaXTwitter, href: 'https://twitter.com/bdShroud', label: 'Twitter/X' },
   { icon: Mail, href: 'mailto:business.bdshroud@gmail.com', label: 'Email' },
 ];
 
@@ -43,12 +43,10 @@ export default function Hero({ onOpenResume }) {
       id="home"
       className="relative min-h-screen pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden theme-main-bg theme-text-main flex flex-col justify-center"
     >
-      {/* 3D Interactive Three.js Background (Liquid TorusKnot + Floating Polyhedra) */}
       <WebGLErrorBoundary>
         <ThreeBackground />
       </WebGLErrorBoundary>
 
-      {/* Ambient Floating Particles */}
       <ParticleBackground />
 
       {/* Top Banner Subhead */}
@@ -59,7 +57,7 @@ export default function Hero({ onOpenResume }) {
             style={{ backgroundColor: 'var(--accent)' }}
           />
           <span className="font-bold theme-text-accent truncate">
-            FULL STACK &amp; AI SOFTWARE DEVELOPER
+            FULL STACK WEB DEVELOPER
           </span>
         </div>
 
@@ -75,7 +73,7 @@ export default function Hero({ onOpenResume }) {
             <span className="opacity-40">•</span>
             <div className="flex items-center gap-1.5">
               <Sparkles size={12} className="theme-text-accent" />
-              <span>3D INTERACTIVE RESUME</span>
+              <span>CHATTOGRAM, BD</span>
             </div>
           </div>
         </div>
@@ -96,9 +94,7 @@ export default function Hero({ onOpenResume }) {
           </h2>
         </div>
 
-        {/* ================================================================ */}
-        {/* MOBILE & SMALL TABLET LAYOUT (< md)                              */}
-        {/* ================================================================ */}
+        {/* MOBILE & SMALL TABLET LAYOUT */}
         <div className="md:hidden space-y-5 relative z-10">
           <div className="grid grid-cols-12 gap-3 items-center">
             <motion.div
@@ -115,13 +111,13 @@ export default function Hero({ onOpenResume }) {
                 <span className="theme-text-accent">YASIN</span>
               </h1>
               <p className="text-[10px] font-bold tracking-wider theme-text-accent font-mono uppercase min-h-[1.4em]">
-                {typed || 'Full Stack Developer'}
+                {typed || 'Full Stack Web Developer'}
                 <span className="animate-pulse">|</span>
               </p>
 
               <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider">
                 <MapPin size={11} className="theme-text-accent flex-shrink-0" />
-                <span className="font-semibold theme-text-main truncate">Bangladesh • Global Remote</span>
+                <span className="font-semibold theme-text-main truncate">Chattogram, Bangladesh</span>
               </div>
 
               <div className="flex flex-col xs:flex-row gap-1.5 pt-1.5">
@@ -130,7 +126,7 @@ export default function Hero({ onOpenResume }) {
                   onClick={() => scrollTo('projects')}
                   className="btn-theme-primary px-3 py-2 rounded-xl text-[10px] xs:text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-1 cursor-pointer shadow-md"
                 >
-                  <span>Works</span>
+                  <span>Projects</span>
                   <ArrowUpRight size={12} />
                 </button>
                 <button
@@ -172,7 +168,7 @@ export default function Hero({ onOpenResume }) {
                 >
                   <img
                     src="/images/me.jpg"
-                    alt="Mohammad Yasin - Full Stack & AI Developer"
+                    alt="Mohammad Yasin - Full Stack Web Developer"
                     className="w-full h-full object-cover object-top"
                     onError={(e) => {
                       e.currentTarget.src = 'https://avatars.githubusercontent.com/u/67956315?v=4';
@@ -195,7 +191,7 @@ export default function Hero({ onOpenResume }) {
                         color: 'var(--btn-primary-text)',
                       }}
                     >
-                      AI DEV
+                      FULL STACK
                     </span>
                   </div>
                 </div>
@@ -204,16 +200,7 @@ export default function Hero({ onOpenResume }) {
           </div>
 
           <p className="text-xs sm:text-sm theme-text-muted leading-relaxed">
-            I build professional Full Stack &amp; AI-powered software solutions. Passionate about custom AI software, clean architecture, and delivering real-world digital products via{' '}
-            <a
-              href="https://next-gentech.co.uk"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="theme-text-accent underline"
-            >
-              next-gentech.co.uk
-            </a>
-            .
+            Full Stack Web Developer building responsive React.js, Next.js, and Vue.js interfaces powered by Node.js, Express.js, MongoDB, Better-Auth, and RESTful APIs.
           </p>
 
           <div className="grid grid-cols-3 gap-2 pt-1">
@@ -262,11 +249,9 @@ export default function Hero({ onOpenResume }) {
           </div>
         </div>
 
-        {/* ================================================================ */}
-        {/* DESKTOP LAYOUT (md+): 3-Column 3D Billboard Showcase             */}
-        {/* ================================================================ */}
+        {/* DESKTOP LAYOUT */}
         <div className="hidden md:grid md:grid-cols-12 gap-6 lg:gap-8 items-center relative z-10">
-          {/* Left Column (4 cols) */}
+          {/* Left Column */}
           <div className="md:col-span-4 text-left space-y-4 lg:space-y-6">
             <motion.div
               initial={{ opacity: 0, y: -20 }}
@@ -290,16 +275,16 @@ export default function Hero({ onOpenResume }) {
               className="space-y-3"
             >
               <p className="text-sm font-bold tracking-widest theme-text-accent font-mono uppercase min-h-[1.5em]">
-                I&apos;m a {typed}
+                {typed || 'Full Stack Web Developer'}
                 <span className="animate-pulse">|</span>
               </p>
               <p className="text-sm theme-text-muted leading-relaxed">
-                I build professional Full Stack &amp; AI-powered software solutions. Passionate about custom AI software, clean architecture, and delivering real-world digital products.
+                Full Stack Web Developer crafting production platforms with React.js, Next.js, Vue.js, Tailwind CSS, Node.js, Express.js, MongoDB, JWT &amp; Better-Auth.
               </p>
 
               <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider pt-1">
                 <MapPin size={14} className="theme-text-accent flex-shrink-0" />
-                <span className="font-semibold theme-text-main">Bangladesh • Remote Globally</span>
+                <span className="font-semibold theme-text-main">Chattogram, Bangladesh</span>
               </div>
             </motion.div>
 
@@ -314,7 +299,7 @@ export default function Hero({ onOpenResume }) {
                 onClick={() => scrollTo('projects')}
                 className="btn-theme-primary px-5 py-3 rounded-xl text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-2 cursor-pointer shadow-lg"
               >
-                <span>View My Work</span>
+                <span>View Projects</span>
                 <ArrowUpRight size={14} />
               </button>
 
@@ -343,18 +328,17 @@ export default function Hero({ onOpenResume }) {
                 <span>Download Resume PDF</span>
               </a>
               <a
-                href="https://next-gentech.co.uk"
+                href="https://leetcode.com/u/mdyasin325/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-3.5 py-1.5 rounded-xl border theme-border text-[11px] font-mono font-bold theme-text-main hover:theme-border-hover transition-all inline-flex items-center gap-1.5"
                 style={{ backgroundColor: 'var(--bg-card)' }}
               >
-                <Globe size={12} className="theme-text-accent" />
-                <span>next-gentech.co.uk</span>
+                <SiLeetcode size={12} className="theme-text-accent" />
+                <span>LeetCode</span>
               </a>
             </motion.div>
 
-            {/* Social Icons */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -372,6 +356,7 @@ export default function Hero({ onOpenResume }) {
                     className="w-10 h-10 rounded-xl border theme-border flex items-center justify-center theme-text-muted hover:theme-text-accent hover:scale-110 transition-all"
                     style={{ backgroundColor: 'var(--bg-card)' }}
                     aria-label={soc.label}
+                    title={soc.label}
                   >
                     <Icon size={15} />
                   </a>
@@ -380,7 +365,7 @@ export default function Hero({ onOpenResume }) {
             </motion.div>
           </div>
 
-          {/* Center Column (4 cols): 3D Tilting Framed Portrait Card */}
+          {/* Center Column: 3D Tilting Framed Portrait Card */}
           <div className="md:col-span-4 flex flex-col items-center justify-center relative w-full">
             <Tilt3DCard maxTilt={12} scale={1.03} className="w-full max-w-[290px] lg:max-w-[350px]">
               <motion.div
@@ -397,7 +382,7 @@ export default function Hero({ onOpenResume }) {
               >
                 <img
                   src="/images/me.jpg"
-                  alt="Mohammad Yasin - Full Stack & AI Developer"
+                  alt="Mohammad Yasin - Full Stack Web Developer"
                   className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
                   onError={(e) => {
                     e.currentTarget.src = 'https://avatars.githubusercontent.com/u/67956315?v=4';
@@ -411,7 +396,6 @@ export default function Hero({ onOpenResume }) {
                   }}
                 />
 
-                {/* Top Floating 3D Pill */}
                 <div
                   className="hidden lg:flex absolute top-3.5 right-3.5 px-3 py-1.5 rounded-xl backdrop-blur-md border items-center gap-1.5 shadow-lg"
                   style={{
@@ -422,11 +406,10 @@ export default function Hero({ onOpenResume }) {
                 >
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                   <span className="text-[10px] font-mono text-white font-bold tracking-wider">
-                    5+ YRS • 61+ PROJECTS
+                    CHATTOGRAM • BD
                   </span>
                 </div>
 
-                {/* Docked Name Badge */}
                 <div
                   className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between p-2.5 rounded-xl backdrop-blur-md border shadow-xl"
                   style={{
@@ -445,14 +428,14 @@ export default function Hero({ onOpenResume }) {
                       color: 'var(--btn-primary-text)',
                     }}
                   >
-                    FULL STACK &amp; AI
+                    FULL STACK
                   </span>
                 </div>
               </motion.div>
             </Tilt3DCard>
           </div>
 
-          {/* Right Column (4 cols): Statement & Vertical Billboard Stats */}
+          {/* Right Column */}
           <div className="md:col-span-4 text-right space-y-6 lg:space-y-8 w-full">
             <motion.div
               initial={{ opacity: 0, x: 30 }}
@@ -462,10 +445,10 @@ export default function Hero({ onOpenResume }) {
             >
               <div className="flex items-center justify-end gap-2 theme-text-accent font-mono text-xs">
                 <Sparkles size={12} />
-                <span className="uppercase tracking-widest theme-text-muted">STATEMENT</span>
+                <span className="uppercase tracking-widest theme-text-muted">FOCUS</span>
               </div>
               <p className="text-sm theme-text-muted leading-relaxed max-w-xs ml-auto">
-                Turning complex business requirements into custom AI software, modern web platforms, and high-converting digital products.
+                Delivering real-time full-stack web products — from rental marketplaces and civic volunteer platforms to live market trackers.
               </p>
             </motion.div>
 

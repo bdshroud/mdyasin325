@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { GraduationCap, Calendar, Building2, Award } from 'lucide-react';
+import { GraduationCap, Calendar, Building2, Award, Languages, Target } from 'lucide-react';
 import { education } from '../data/education';
 import Tilt3DCard from './Tilt3DCard';
 
@@ -17,14 +17,14 @@ export default function Education() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 border-b theme-border pb-5">
           <div>
             <p className="text-xs font-mono uppercase tracking-widest theme-text-accent font-bold mb-1">
-              ACADEMIC BACKGROUND
+              ACADEMIC &amp; LANGUAGES
             </p>
             <h2 className="font-billboard text-3xl xs:text-4xl sm:text-6xl theme-text-main tracking-wide">
-              EDU<span className="theme-text-accent">CATION</span>
+              EDUCATION &amp; <span className="theme-text-accent">PROFILE</span>
             </h2>
           </div>
           <span className="text-xs font-mono theme-text-muted uppercase">
-            COMPUTER SCIENCE &amp; ENGINEERING FOUNDATION
+            NATIONAL UNIVERSITY • CHATTOGRAM, BANGLADESH
           </span>
         </div>
 
@@ -95,6 +95,66 @@ export default function Education() {
               </Tilt3DCard>
             </motion.div>
           ))}
+
+          {/* Career Objective & Languages Card from Resume */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.14, duration: 0.5 }}
+          >
+            <Tilt3DCard maxTilt={6} scale={1.02} className="h-full rounded-3xl">
+              <div className="p-6 sm:p-8 rounded-3xl neu-card h-full flex flex-col justify-between gap-4">
+                <div className="space-y-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div
+                      className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 border"
+                      style={{
+                        backgroundColor: 'var(--accent-subtle)',
+                        borderColor: 'var(--border-subtle)',
+                        color: 'var(--accent)',
+                      }}
+                    >
+                      <Target size={22} />
+                    </div>
+                    <span
+                      className="px-3 py-1 rounded-full text-[11px] font-mono font-bold"
+                      style={{
+                        backgroundColor: 'var(--accent-subtle)',
+                        color: 'var(--accent)',
+                      }}
+                    >
+                      CAREER OBJECTIVE
+                    </span>
+                  </div>
+
+                  <h3 className="font-billboard text-2xl theme-text-main tracking-wide">
+                    ANALYTICAL &amp; BILINGUAL PROFILE
+                  </h3>
+
+                  <p className="text-sm theme-text-muted leading-relaxed">
+                    Detail-oriented business graduate with internship experience in market research and a track record of delivering accurate analysis under deadline pressure. Looking to grow into a data-driven marketing &amp; technology role.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-2 pt-3 border-t theme-border">
+                  <span
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono border theme-border theme-text-main"
+                    style={{ backgroundColor: 'var(--bg-surface)' }}
+                  >
+                    <Languages size={13} className="theme-text-accent" />
+                    <span>Bangla (Native)</span>
+                  </span>
+                  <span
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono border theme-border theme-text-main"
+                    style={{ backgroundColor: 'var(--bg-surface)' }}
+                  >
+                    <Languages size={13} className="theme-text-accent" />
+                    <span>English (Professional)</span>
+                  </span>
+                </div>
+              </div>
+            </Tilt3DCard>
+          </motion.div>
         </div>
       </div>
     </section>

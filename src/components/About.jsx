@@ -3,9 +3,9 @@ import {
   Quote,
   CheckCircle2,
   MapPin,
-  Cpu,
-  Server,
   Layers,
+  Server,
+  Rocket,
   Sparkles,
   ArrowUpRight,
   Laptop,
@@ -17,23 +17,30 @@ import Tilt3DCard from './Tilt3DCard';
 
 const pillars = [
   {
-    icon: Cpu,
-    title: 'AI & LLM SOFTWARE',
-    desc: 'Custom AI integrations, intelligent workflows, and real-world automation built for production.',
-  },
-  {
     icon: Layers,
-    title: 'MODERN FRONTEND',
-    desc: 'Type-safe React 18, Next.js, TypeScript, and interactive 3D WebGL UI engineered for speed.',
+    title: 'FRONTEND DEVELOPMENT',
+    desc: 'React.js, Next.js, Vue.js, Tailwind CSS, and Context API paired with interactive 3D interfaces.',
   },
   {
     icon: Server,
-    title: 'SCALABLE BACKEND',
-    desc: 'Robust Node.js, Express, MongoDB & PostgreSQL REST APIs with clean CI/CD deployment.',
+    title: 'BACKEND & DATABASES',
+    desc: 'Node.js, Express.js, MongoDB, Mongoose, RESTful APIs, JWT, Better-Auth, and PHP.',
+  },
+  {
+    icon: Rocket,
+    title: 'DEPLOYED PRODUCTS',
+    desc: 'Production apps shipped to Vercel & Render including EquipLoop, Shongjog Events, and Bazar Dor.',
   },
 ];
 
-const tags = ['AI/ML Integration', 'Open Source (61+ Repos)', 'Bangladesh', 'Backend APIs', '3D Web UI', 'Startups'];
+const tags = [
+  'Chattogram, Bangladesh',
+  'React.js & Next.js',
+  'Node.js & MongoDB',
+  'BBS Business Studies',
+  'Bangla (Native)',
+  'English (Professional)',
+];
 
 export default function About() {
   return (
@@ -64,7 +71,7 @@ export default function About() {
             <DhakaTime />
             <div className="flex items-center gap-1.5">
               <MapPin size={13} className="theme-text-accent flex-shrink-0" />
-              <span>Bangladesh • Global Clients</span>
+              <span>Chattogram, Bangladesh</span>
             </div>
           </div>
         </motion.div>
@@ -108,7 +115,7 @@ export default function About() {
                     </p>
                     <p className="text-[10px] text-white/75 font-mono flex items-center gap-1 mt-0.5 truncate">
                       <MapPin size={11} className="text-emerald-400 flex-shrink-0" />
-                      <span className="truncate">Bangladesh • next-gentech.co.uk</span>
+                      <span className="truncate">Chattogram, Bangladesh</span>
                     </p>
                   </div>
                   <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-mono font-bold uppercase flex-shrink-0">
@@ -123,7 +130,7 @@ export default function About() {
               <div className="flex items-center gap-2 min-w-0">
                 <Laptop size={14} className="theme-text-accent flex-shrink-0" />
                 <span className="text-[11px] theme-text-muted truncate">
-                  61+ Public Repos • Custom AI &amp; Web Systems
+                  React, Next.js, Node.js, MongoDB &amp; Better-Auth
                 </span>
               </div>
               <span
@@ -134,12 +141,12 @@ export default function About() {
                   borderColor: 'var(--border-subtle)',
                 }}
               >
-                5+ YRS EXP
+                FULL STACK
               </span>
             </div>
           </motion.div>
 
-          {/* Right Column: Detailed Biography & Engineering Pillars */}
+          {/* Right Column */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -150,28 +157,19 @@ export default function About() {
             <div className="space-y-3">
               <span className="text-xs font-mono uppercase tracking-widest theme-text-accent font-bold flex items-center gap-1.5">
                 <Sparkles size={13} />
-                <span>FULL STACK &amp; AI SOFTWARE DEVELOPER</span>
+                <span>FULL STACK WEB DEVELOPER</span>
               </span>
 
               <h3 className="font-billboard text-2xl sm:text-4xl xl:text-5xl theme-text-main leading-[1.06]">
-                BUILDING CLEAN ARCHITECTURE &amp; AI-POWERED DIGITAL PRODUCTS
+                CRAFTING FULL-STACK WEB PLATFORMS &amp; DATA-DRIVEN DIGITAL SOLUTIONS
               </h3>
 
               <p className="text-sm sm:text-base theme-text-muted leading-relaxed pt-1">
-                Hi there! I&apos;m <strong className="theme-text-main">Mohammad Yasin</strong>, a professional Full Stack &amp; AI Software Developer based in Bangladesh. I provide custom AI software and modern web development services, and work with clients globally via{' '}
-                <a
-                  href="https://next-gentech.co.uk"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="theme-text-accent font-semibold underline"
-                >
-                  next-gentech.co.uk
-                </a>
-                .
+                Hi! I&apos;m <strong className="theme-text-main">Mohammad Yasin</strong>, a Full Stack Web Developer based in Chattogram, Bangladesh, holding a BBS Pass in Business Studies from National University (2015–2017).
               </p>
 
               <p className="text-xs sm:text-sm theme-text-muted leading-relaxed">
-                With over 61 public repositories on GitHub and deep experience across TypeScript, JavaScript, React, Next.js, Node.js, and AI integrations, I specialize in architecting robust backend APIs and intuitive 3D-ready frontends that solve real-world problems.
+                I combine detail-oriented business and market analysis discipline with hands-on full-stack engineering — building commercial marketplaces like <strong className="theme-text-main">EquipLoop</strong>, civic volunteer platforms like <strong className="theme-text-main">Shongjog Events</strong>, and real-time analytics trackers like <strong className="theme-text-main">Bazar Dor</strong>.
               </p>
             </div>
 
@@ -217,7 +215,7 @@ export default function About() {
               ))}
             </div>
 
-            {/* Quote Card */}
+            {/* Quote / Objective Card */}
             <div className="p-5 sm:p-6 rounded-2xl neu-card relative overflow-hidden">
               <Quote
                 size={32}
@@ -225,7 +223,7 @@ export default function About() {
               />
 
               <p className="font-serif-italic text-sm sm:text-base theme-text-main leading-relaxed pr-6">
-                &ldquo;Great software is built with clean architecture, genuine empathy for user experience, and real-world product value.&rdquo;
+                &ldquo;Detail-oriented business graduate with internship experience in market research and a track record of delivering accurate analysis under deadline pressure.&rdquo;
               </p>
 
               <div className="pt-3 border-t theme-border mt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -234,7 +232,7 @@ export default function About() {
                     Mohammad Yasin
                   </p>
                   <p className="text-[10px] font-mono uppercase tracking-wider theme-text-muted">
-                    Full Stack &amp; AI Software Developer • Bangladesh
+                    Full Stack Web Developer • Chattogram, Bangladesh
                   </p>
                 </div>
 

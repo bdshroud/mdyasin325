@@ -1,12 +1,13 @@
 import { motion } from 'framer-motion';
-import { ArrowUp, Mail, Phone, MapPin, Globe, FileText } from 'lucide-react';
-import { FaGithub, FaWhatsapp, FaXTwitter } from 'react-icons/fa6';
+import { ArrowUp, Mail, Phone, MapPin, FileText } from 'lucide-react';
+import { FaGithub, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa6';
+import { SiLeetcode } from 'react-icons/si';
 
 const socials = [
+  { icon: FaLinkedinIn, href: 'https://www.linkedin.com/in/mdyasin2632', label: 'LinkedIn' },
   { icon: FaGithub, href: 'https://github.com/bdshroud', label: 'GitHub' },
-  { icon: Globe, href: 'https://next-gentech.co.uk', label: 'Website' },
+  { icon: SiLeetcode, href: 'https://leetcode.com/u/mdyasin325/', label: 'LeetCode' },
   { icon: FaWhatsapp, href: 'https://wa.me/8801771472632', label: 'WhatsApp' },
-  { icon: FaXTwitter, href: 'https://twitter.com/bdShroud', label: 'Twitter/X' },
   { icon: Mail, href: 'mailto:business.bdshroud@gmail.com', label: 'Email' },
 ];
 
@@ -15,9 +16,8 @@ const quickLinks = [
   { label: 'About', href: '#about' },
   { label: 'Resume', href: '#resume' },
   { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Education', href: '#education' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Education', href: '#education' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -27,7 +27,7 @@ export default function Footer({ onOpenResume }) {
   };
 
   return (
-    <footer className="theme-main-bg theme-text-muted border-t theme-border pt-12 sm:pt-16 pb-20 sm:pb-12">
+    <footer className="theme-surface-bg theme-text-muted border-t theme-border pt-12 sm:pt-16 pb-20 sm:pb-12">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -36,7 +36,6 @@ export default function Footer({ onOpenResume }) {
         className="max-w-7xl mx-auto px-4 sm:px-8"
       >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b theme-border">
-          {/* Brand */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
               <div
@@ -57,15 +56,14 @@ export default function Footer({ onOpenResume }) {
               </span>
             </div>
             <p className="text-xs sm:text-sm theme-text-muted max-w-md leading-relaxed">
-              Building professional Full Stack &amp; AI software solutions — clean architecture, interactive 3D web interfaces, and real-world digital products.
+              Full Stack Web Developer building responsive React.js, Next.js, and Vue.js platforms backed by Node.js, Express.js, MongoDB, and Better-Auth.
             </p>
             <div className="flex items-center gap-2 text-xs font-mono">
               <MapPin size={14} className="theme-text-accent" />
-              <span className="font-semibold theme-text-main">Bangladesh • Remote Worldwide</span>
+              <span className="font-semibold theme-text-main">Chattogram, Bangladesh</span>
             </div>
           </div>
 
-          {/* Direct Reach */}
           <div className="md:col-span-3 space-y-3">
             <p className="text-xs font-mono uppercase tracking-widest theme-text-main font-bold">
               DIRECT REACH
@@ -85,7 +83,16 @@ export default function Footer({ onOpenResume }) {
                 className="flex items-center gap-2 hover:theme-text-main transition-colors"
               >
                 <Phone size={13} className="theme-text-accent" />
-                <span>+880 1771-472632</span>
+                <span>01771472632</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/mdyasin2632"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 hover:theme-text-main transition-colors"
+              >
+                <FaLinkedinIn size={13} className="theme-text-accent" />
+                <span>linkedin.com/in/mdyasin2632</span>
               </a>
               <a
                 href="https://github.com/bdshroud"
@@ -96,19 +103,9 @@ export default function Footer({ onOpenResume }) {
                 <FaGithub size={13} className="theme-text-accent" />
                 <span>github.com/bdshroud</span>
               </a>
-              <a
-                href="https://next-gentech.co.uk"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:theme-text-main transition-colors"
-              >
-                <Globe size={13} className="theme-text-accent" />
-                <span>next-gentech.co.uk</span>
-              </a>
             </div>
           </div>
 
-          {/* Quick Nav */}
           <div className="md:col-span-4 space-y-3">
             <p className="text-xs font-mono uppercase tracking-widest theme-text-main font-bold">
               NAVIGATION
@@ -137,10 +134,9 @@ export default function Footer({ onOpenResume }) {
           </div>
         </div>
 
-        {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
           <p className="theme-text-muted">
-            © {new Date().getFullYear()} Mohammad Yasin. Designed &amp; Built in Bangladesh.
+            © {new Date().getFullYear()} Mohammad Yasin • Chattogram, Bangladesh.
           </p>
 
           <div className="flex items-center gap-2">

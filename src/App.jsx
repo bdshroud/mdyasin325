@@ -8,9 +8,8 @@ import Hero from './components/Hero';
 import About from './components/About';
 import ResumeCvSection from './components/ResumeCvSection';
 import Skills from './components/Skills';
-import Education from './components/Education';
-import Experience from './components/Experience';
 import Projects from './components/Projects';
+import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ProjectDetail from './components/ProjectDetail';
@@ -90,9 +89,8 @@ export default function App() {
               <About />
               <ResumeCvSection onOpenResume={handleOpenResume} />
               <Skills />
-              <Experience />
-              <Education />
               <Projects onViewDetail={handleSelectProject} />
+              <Education />
               <Contact />
             </main>
             <Footer onOpenResume={handleOpenResume} />

@@ -2,33 +2,30 @@ import { useState } from 'react';
 import { Copy, Check } from 'lucide-react';
 import { SiTypescript } from 'react-icons/si';
 
-const rawCode = `interface Architect {
+const rawCode = `interface Developer {
   name: string
   role: string
-  agency: string
-  specialization: string[]
-  build: (scope: string) => Promise<Solution>
+  location: string
+  frontend: string[]
+  backend: string[]
+  featuredProjects: string[]
 }
 
-const yasin: Architect = {
+const yasin: Developer = {
   name: 'Mohammad Yasin',
-  role: 'Full Stack & AI Software Developer',
-  agency: 'next-gentech.co.uk',
-  specialization: [
-    'Custom AI & LLM Software Solutions',
-    'React 18, Next.js & Three.js 3D UI',
-    'Scalable Node.js & Express REST APIs',
-    'Cloud Architecture & CI/CD Pipelines'
+  role: 'Full Stack Web Developer',
+  location: 'Chattogram, Bangladesh',
+  frontend: [
+    'React.js', 'Next.js', 'Tailwind CSS', 'Context API', 'Vue.js'
   ],
-  build: async (scope) => {
-    const product = await engineerSolution({
-      target: scope,
-      architecture: 'Clean & Type-Safe',
-      performance: '60fps + Sub-Second Load',
-      aiReady: true
-    })
-    return product.deploy()
-  }
+  backend: [
+    'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT', 'Better-Auth', 'PHP'
+  ],
+  featuredProjects: [
+    'EquipLoop — Commercial Equipment Rental Marketplace',
+    'Shongjog Events — Grassroots Social Mobilization Platform',
+    'Bazar Dor — Real-Time Commodity Market Price Tracker'
+  ]
 }
 
 export default yasin`;
@@ -41,15 +38,11 @@ function parseLine(line) {
     const w = words[i];
     if (!w) continue;
 
-    if (['interface', 'const', 'async', 'await', 'return', 'export', 'default'].includes(w)) {
+    if (['interface', 'const', 'export', 'default'].includes(w)) {
       tokens.push({ text: w, type: 'keyword' });
-    } else if (['string', 'Promise', 'Solution', 'Architect', 'boolean'].includes(w)) {
+    } else if (['string', 'Developer'].includes(w)) {
       tokens.push({ text: w, type: 'type' });
-    } else if (['true', 'false'].includes(w)) {
-      tokens.push({ text: w, type: 'variable' });
-    } else if (
-      ['name', 'role', 'agency', 'specialization', 'build', 'target', 'architecture', 'performance', 'aiReady'].includes(w)
-    ) {
+    } else if (['name', 'role', 'location', 'frontend', 'backend', 'featuredProjects'].includes(w)) {
       tokens.push({ text: w, type: 'property' });
     } else if (w.startsWith("'") || w.endsWith("'")) {
       tokens.push({ text: w, type: 'string' });
@@ -122,7 +115,6 @@ export default function CodePlayground() {
                   else if (token.type === 'type') colorClass = 'text-cyan-400 font-medium';
                   else if (token.type === 'string') colorClass = 'text-emerald-400';
                   else if (token.type === 'property') colorClass = 'text-purple-300';
-                  else if (token.type === 'variable') colorClass = 'text-amber-400';
 
                   return (
                     <span key={tIdx} className={colorClass}>
@@ -139,7 +131,7 @@ export default function CodePlayground() {
       <div className="flex items-center justify-between px-4 py-1.5 bg-[#161b22] border-t border-stone-800/80 text-[10px] text-stone-500 font-mono select-none">
         <div className="flex items-center gap-3">
           <span className="text-emerald-400 font-semibold">● Ready</span>
-          <span>TypeScript 5.x</span>
+          <span>TypeScript</span>
           <span className="hidden xs:inline">UTF-8</span>
         </div>
         <div>

@@ -1,27 +1,16 @@
 export const education = [
   {
     icon: 'fas fa-graduation-cap',
-    date: '2019 – 2023',
-    badge: "Bachelor's Degree",
-    title: 'B.Sc. in Computer Science & Engineering',
-    institution: 'University of Bangladesh',
+    date: '2015 – 2017',
+    badge: 'Graduate Degree',
+    title: 'BBS Pass in Business Studies',
+    institution: 'National University, Chattogram, Bangladesh',
     institutionIcon: 'fas fa-university',
-    detail: 'Specialized in Software Engineering, Modern Web Architectures, and Full-Stack Systems. Completed capstone project focused on real-time web applications with cloud integration.',
+    detail:
+      'Completed Bachelor of Business Studies (BBS Pass) in Business Studies from National University in Chattogram, Bangladesh, building a strong analytical and business foundation alongside full-stack web engineering.',
     highlights: [
-      { icon: 'fas fa-trophy', text: "Dean's List Recognition" },
-      { icon: 'fas fa-code', text: 'Programming & Tech Club Member' }
-    ]
+      { icon: 'fas fa-chart-line', text: 'Business & Market Analysis' },
+      { icon: 'fas fa-language', text: 'Bangla (Native) • English (Professional)' },
+    ],
   },
-  {
-    icon: 'fas fa-school',
-    date: '2017 – 2019',
-    badge: 'HSC',
-    title: 'Higher Secondary Certificate (Science)',
-    institution: 'Dhaka, Bangladesh',
-    institutionIcon: 'fas fa-building',
-    detail: 'Passed with GPA 5.00/5.00. Major subjects: Physics, Chemistry, Higher Mathematics, and ICT. Participated in regional science olympiads and programming contests.',
-    highlights: [
-      { icon: 'fas fa-star', text: 'Distinction in Science & ICT' }
-    ]
-  }
 ];

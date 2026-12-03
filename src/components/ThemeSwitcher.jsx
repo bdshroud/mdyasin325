@@ -9,9 +9,9 @@ import {
   Mail,
   ArrowUpRight,
   ArrowUp,
-  Globe,
 } from 'lucide-react';
-import { FaWhatsapp, FaGithub, FaXTwitter } from 'react-icons/fa6';
+import { FaWhatsapp, FaGithub, FaLinkedinIn } from 'react-icons/fa6';
+import { SiLeetcode } from 'react-icons/si';
 import { useTheme, themes } from '../context/ThemeContext';
 
 export default function ThemeSwitcher() {
@@ -90,14 +90,14 @@ export default function ThemeSwitcher() {
                   </div>
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-white truncate">WhatsApp Chat</p>
-                    <p className="text-[10px] font-mono text-emerald-400">+880 1771-472632</p>
+                    <p className="text-[10px] font-mono text-emerald-400">01771472632</p>
                   </div>
                 </div>
                 <ArrowUpRight size={15} className="text-stone-400 group-hover:text-white" />
               </a>
 
               <a
-                href="tel:+8801771472632"
+                href="tel:01771472632"
                 className="flex items-center justify-between p-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all group cursor-pointer"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
@@ -131,18 +131,18 @@ export default function ThemeSwitcher() {
               </a>
 
               <a
-                href="https://next-gentech.co.uk"
+                href="https://www.linkedin.com/in/mdyasin2632"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-between p-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all group cursor-pointer"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8 h-8 rounded-xl bg-lime-500/20 text-lime-400 flex items-center justify-center flex-shrink-0">
-                    <Globe size={15} />
+                  <div className="w-8 h-8 rounded-xl bg-[#0A66C2] text-white flex items-center justify-center flex-shrink-0">
+                    <FaLinkedinIn size={15} />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-white truncate">Website</p>
-                    <p className="text-[10px] font-mono text-stone-400 truncate">next-gentech.co.uk</p>
+                    <p className="text-xs font-bold text-white truncate">LinkedIn</p>
+                    <p className="text-[10px] font-mono text-stone-400 truncate">in/mdyasin2632</p>
                   </div>
                 </div>
                 <ArrowUpRight size={15} className="text-stone-400 group-hover:text-white" />
@@ -151,7 +151,7 @@ export default function ThemeSwitcher() {
 
             <div className="pt-1 flex items-center justify-between border-t border-white/10">
               <span className="text-[10px] font-mono uppercase text-stone-400 font-bold">
-                Socials
+                Profiles
               </span>
               <div className="flex items-center gap-1.5">
                 <a
@@ -164,13 +164,13 @@ export default function ThemeSwitcher() {
                   <FaGithub size={13} />
                 </a>
                 <a
-                  href="https://twitter.com/bdShroud"
+                  href="https://leetcode.com/u/mdyasin325/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-7 h-7 rounded-lg bg-white/10 text-white flex items-center justify-center hover:scale-110 transition-transform"
-                  aria-label="Twitter/X"
+                  aria-label="LeetCode"
                 >
-                  <FaXTwitter size={12} />
+                  <SiLeetcode size={12} />
                 </a>
               </div>
             </div>
@@ -246,7 +246,7 @@ export default function ThemeSwitcher() {
         )}
       </AnimatePresence>
 
-      {/* 3. SCROLL TO TOP BUTTON */}
+      {/* 3. SCROLL TO TOP */}
       <AnimatePresence>
         {showScrollTop && (
           <motion.button
@@ -266,7 +266,7 @@ export default function ThemeSwitcher() {
         )}
       </AnimatePresence>
 
-      {/* 4. THEME TOGGLE BUTTON */}
+      {/* 4. THEME TOGGLE */}
       <motion.button
         type="button"
         whileHover={{ scale: 1.08 }}
@@ -286,7 +286,7 @@ export default function ThemeSwitcher() {
         </span>
       </motion.button>
 
-      {/* 5. FLOATING CONTACT BUTTON */}
+      {/* 5. FLOATING CONTACT */}
       <motion.button
         type="button"
         onClick={toggleContact}

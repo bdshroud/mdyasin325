@@ -5,7 +5,7 @@ const LINE_1_FULL = 'ERROR 404: Conventional';
 const LINE_2_FULL = 'developer not found.';
 
 export default function GlitchIntroPreloader() {
-  const [phase, setPhase] = useState('peeking'); // 'peeking' | 'waiting' | 'splitting' | 'hidden'
+  const [phase, setPhase] = useState('peeking');
   const [typedLine1, setTypedLine1] = useState('');
   const [typedLine2, setTypedLine2] = useState('');
   const [activeCursor, setActiveCursor] = useState('line1');
@@ -111,7 +111,7 @@ export default function GlitchIntroPreloader() {
         setPhase('waiting');
         timeoutId = setTimeout(() => {
           triggerSplit();
-        }, 1250);
+        }, 1200);
       }
     };
 
@@ -136,15 +136,11 @@ export default function GlitchIntroPreloader() {
       className="fixed inset-0 z-[99999] pointer-events-auto select-none cursor-pointer overflow-hidden font-mono flex flex-col items-center justify-center bg-transparent"
       style={{ touchAction: 'none' }}
     >
-      {/* TOP HALF SHUTTER */}
       <motion.div
         initial={{ y: 0 }}
         animate={
           isSplitting
-            ? {
-                y: '-105%',
-                transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1] },
-              }
+            ? { y: '-105%', transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1] } }
             : { y: 0 }
         }
         className="absolute top-0 left-0 right-0 h-1/2 bg-[#020306] border-b border-emerald-500/20 z-10 flex flex-col justify-start p-4 sm:p-7 shadow-2xl"
@@ -161,7 +157,7 @@ export default function GlitchIntroPreloader() {
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
             <span className="text-emerald-400 font-bold tracking-widest uppercase">
-              MOHAMMAD YASIN // ARCHITECT
+              MOHAMMAD YASIN // FULL STACK WEB
             </span>
           </div>
           <span className="tracking-wider text-stone-400 hidden sm:inline">
@@ -170,15 +166,11 @@ export default function GlitchIntroPreloader() {
         </div>
       </motion.div>
 
-      {/* BOTTOM HALF SHUTTER */}
       <motion.div
         initial={{ y: 0 }}
         animate={
           isSplitting
-            ? {
-                y: '105%',
-                transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1] },
-              }
+            ? { y: '105%', transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1] } }
             : { y: 0 }
         }
         className="absolute bottom-0 left-0 right-0 h-1/2 bg-[#020306] border-t border-emerald-500/20 z-10 flex flex-col justify-end p-4 sm:p-7 shadow-2xl"
@@ -192,7 +184,7 @@ export default function GlitchIntroPreloader() {
           }}
         />
         <div className="relative flex items-center justify-between text-[10px] sm:text-xs text-stone-400 font-mono">
-          <span className="text-stone-400 hidden sm:inline">Full Stack &amp; AI Software Engineering</span>
+          <span className="text-stone-400 hidden sm:inline">Chattogram, Bangladesh • Full Stack Web Developer</span>
           <div className="flex items-center gap-2 mx-auto sm:mx-0">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
             <span className="text-emerald-400 font-bold uppercase tracking-widest">
@@ -202,18 +194,12 @@ export default function GlitchIntroPreloader() {
         </div>
       </motion.div>
 
-      {/* CENTER STAGE */}
       <div className="relative z-30 flex flex-col items-center justify-center px-4 w-full max-w-3xl pointer-events-none">
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={
             isSplitting
-              ? {
-                  opacity: 0,
-                  y: -45,
-                  scale: 0.92,
-                  transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
-                }
+              ? { opacity: 0, y: -45, scale: 0.92, transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] } }
               : { opacity: 1, y: 0, scale: 1 }
           }
           className="text-center mb-4 sm:mb-6 max-w-2xl px-2"
@@ -234,9 +220,7 @@ export default function GlitchIntroPreloader() {
           {typedLine2 && (
             <p
               className="text-base xs:text-lg sm:text-2xl md:text-3xl font-extrabold tracking-wide text-emerald-400 font-mono mt-1.5"
-              style={{
-                textShadow: '0 0 25px rgba(16, 185, 129, 0.6)',
-              }}
+              style={{ textShadow: '0 0 25px rgba(16, 185, 129, 0.6)' }}
             >
               <span>{typedLine2}</span>
               {(activeCursor === 'line2' || activeCursor === 'done') && (
@@ -262,20 +246,13 @@ export default function GlitchIntroPreloader() {
                     opacity: { times: [0, 0.78, 0.94, 1], duration: 1.12 },
                   },
                 }
-              : {
-                  x: 0,
-                  y: 0,
-                  scale: 1,
-                  opacity: 1,
-                  transition: { duration: 0.45, ease: 'easeOut' },
-                }
+              : { x: 0, y: 0, scale: 1, opacity: 1, transition: { duration: 0.45, ease: 'easeOut' } }
           }
           className="relative w-[180px] xs:w-[210px] sm:w-[260px] md:w-[290px] aspect-[3/4] rounded-2xl sm:rounded-[28px] overflow-hidden flex items-end justify-center pointer-events-auto cursor-pointer"
           style={{
             border: '1.5px solid rgba(132, 204, 22, 0.55)',
             backgroundColor: '#0c0f17',
-            boxShadow:
-              '0 0 50px rgba(132, 204, 22, 0.38), 0 25px 60px rgba(0, 0, 0, 0.95)',
+            boxShadow: '0 0 50px rgba(132, 204, 22, 0.38), 0 25px 60px rgba(0, 0, 0, 0.95)',
             willChange: 'transform, opacity',
           }}
         >
@@ -306,7 +283,7 @@ export default function GlitchIntroPreloader() {
             <div className="flex items-center gap-1.5 flex-shrink-0">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span className="text-[9px] sm:text-[10px] font-mono uppercase text-lime-400 font-bold">
-                AI &amp; Full Stack
+                Full Stack
               </span>
             </div>
           </div>

@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Eye, ExternalLink, Sparkles } from 'lucide-react';
+import { Eye, ExternalLink, Sparkles, Star } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa6';
 import { projects } from '../data/projects';
 import Tilt3DCard from './Tilt3DCard';
 
 const filters = [
   { key: 'all', label: 'All Projects' },
+  { key: 'featured', label: 'Resume Featured' },
   { key: 'fullstack', label: 'Full Stack' },
   { key: 'frontend', label: 'Frontend' },
 ];
@@ -14,7 +15,12 @@ const filters = [
 export default function Projects({ onViewDetail }) {
   const [active, setActive] = useState('all');
 
-  const filtered = active === 'all' ? projects : projects.filter((p) => p.category === active);
+  const filtered =
+    active === 'all'
+      ? projects
+      : active === 'featured'
+      ? projects.filter((p) => p.featured)
+      : projects.filter((p) => p.category === active);
 
   return (
     <section
@@ -22,12 +28,11 @@ export default function Projects({ onViewDetail }) {
       className="py-16 sm:py-24 theme-main-bg theme-text-main border-t theme-border relative"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
-        {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 border-b theme-border pb-5">
           <div>
             <p className="text-xs font-mono uppercase tracking-widest theme-text-accent font-bold mb-1 flex items-center gap-1.5">
               <Sparkles size={13} />
-              <span>WHAT I&apos;VE BUILT</span>
+              <span>FEATURED WORK &amp; PORTFOLIO</span>
             </p>
             <h2 className="font-billboard text-3xl xs:text-4xl sm:text-6xl theme-text-main tracking-wide">
               FEATURED <span className="theme-text-accent">PROJECTS</span>
@@ -55,7 +60,6 @@ export default function Projects({ onViewDetail }) {
           </div>
         </div>
 
-        {/* 3D Tilt Project Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {filtered.map((p, idx) => (
             <motion.div
@@ -68,7 +72,6 @@ export default function Projects({ onViewDetail }) {
             >
               <Tilt3DCard maxTilt={8} scale={1.02} className="w-full flex rounded-3xl">
                 <div className="rounded-3xl neu-card overflow-hidden flex flex-col w-full group">
-                  {/* Image Header */}
                   <div
                     className="relative aspect-video overflow-hidden cursor-pointer border-b theme-border"
                     onClick={() => onViewDetail(p.id)}
@@ -81,6 +84,12 @@ export default function Projects({ onViewDetail }) {
                         e.currentTarget.src = p.placeholder;
                       }}
                     />
+                    {p.featured && (
+                      <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-emerald-400/50 text-emerald-300 text-[10px] font-mono font-bold flex items-center gap-1 shadow-md">
+                        <Star size={11} className="fill-emerald-400 text-emerald-400" />
+                        <span>Resume Featured</span>
+                      </div>
+                    )}
                     <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
                       <button
                         type="button"
@@ -96,7 +105,6 @@ export default function Projects({ onViewDetail }) {
                     </div>
                   </div>
 
-                  {/* Card Body */}
                   <div className="p-6 flex-1 flex flex-col justify-between gap-4">
                     <div>
                       <div className="flex flex-wrap gap-1.5 mb-3">

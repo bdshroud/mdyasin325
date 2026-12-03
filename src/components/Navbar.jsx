@@ -1,15 +1,15 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight, FileText, Download } from 'lucide-react';
-import { FaGithub } from 'react-icons/fa6';
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
 
 const navItems = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Resume', href: '#resume' },
   { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Education', href: '#education' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -24,12 +24,12 @@ export default function Navbar({ projectPage = false, onLogoClick, onOpenResume 
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          const sections = ['home', 'about', 'resume', 'skills', 'education', 'experience', 'projects', 'contact'];
+          const sections = ['home', 'about', 'resume', 'skills', 'projects', 'education', 'contact'];
           for (let i = sections.length - 1; i >= 0; i--) {
             const sec = sections[i];
             const el = document.getElementById(sec);
             if (el && el.getBoundingClientRect().top <= 160) {
-              setActiveSection(sec === 'education' ? 'experience' : sec);
+              setActiveSection(sec);
               break;
             }
           }
@@ -87,7 +87,7 @@ export default function Navbar({ projectPage = false, onLogoClick, onOpenResume 
                 Mohammad Yasin
               </p>
               <p className="text-[9px] sm:text-[10px] font-mono tracking-widest uppercase theme-text-muted truncate">
-                Full Stack &amp; AI Dev
+                Full Stack Web Dev
               </p>
             </div>
           </button>
@@ -136,14 +136,16 @@ export default function Navbar({ projectPage = false, onLogoClick, onOpenResume 
               <ArrowUpRight size={11} />
             </a>
 
-            <button
-              type="button"
-              onClick={() => scrollTo('#contact')}
+            <a
+              href="https://www.linkedin.com/in/mdyasin2632"
+              target="_blank"
+              rel="noopener noreferrer"
               className="hidden xl:flex btn-theme-primary px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider cursor-pointer items-center gap-1.5 whitespace-nowrap shadow-md"
             >
-              <span>Let&apos;s Talk</span>
+              <FaLinkedinIn size={13} />
+              <span>LinkedIn</span>
               <ArrowUpRight size={12} />
-            </button>
+            </a>
           </div>
 
           {/* Mobile Controls */}
@@ -159,7 +161,7 @@ export default function Navbar({ projectPage = false, onLogoClick, onOpenResume 
               }}
             >
               <FileText size={12} />
-              <span>CV</span>
+              <span>Resume</span>
             </button>
 
             <button
